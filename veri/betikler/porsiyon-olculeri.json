@@ -1,0 +1,239 @@
+{
+  "aciklama": "Türk ev ölçüleri (mL) ve Türk yemeklerine eklenecek porsiyonlar. Resmi bir 'su bardağı = X mL' tanımı BULUNAMADI (bkz. docs/arastirma/kalori-verisi.md). Aşağıdaki mL değerleri VARSAYIMDIR; kullanıcı kendi bardağına göre değiştirebilir, betik yeniden çalıştırılınca tüm porsiyonlar güncellenir.",
+  "olcuMl": {
+    "suBardagi": 200,
+    "cayBardagi": 100,
+    "yemekKasigi": 15,
+    "tatliKasigi": 10,
+    "cayKasigi": 5
+  },
+  "olcuKaynagi": {
+    "suBardagi": "VARSAYIM. TÜBER 2022 s.252: Türkiye'de su bardaklarının 200-560 mL arasında değiştiği; tanım yok.",
+    "cayBardagi": "KISMEN: TÜBER 2022 s.71 geçerken '1 çay bardağı (100 mL)'; s.252 çay bardakları 85-165 mL.",
+    "yemekKasigi": "VARSAYIM (metrik yemek kaşığı). TÜBER 2022 s.252: yemek kaşığı hacminin 15 mL'den 10-12 mL'ye kadar azaldığı.",
+    "tatliKasigi": "VARSAYIM.",
+    "cayKasigi": "VARSAYIM (metrik çay kaşığı)."
+  },
+  "kaynaklar": [
+    {"id": "usda", "name": "USDA FoodData Central (Foundation 2026-10-29, SR Legacy 2018-04, FNDDS 2021-2023 / 2024-10-31)", "license": "CC0 1.0 (kamu malı)", "url": "https://fdc.nal.usda.gov/", "attribution": "U.S. Department of Agriculture, Agricultural Research Service. FoodData Central."},
+    {"id": "bls", "name": "Bundeslebensmittelschlüssel (BLS) 4.0", "license": "CC BY 4.0", "url": "https://www.blsdb.de/", "attribution": "Max Rubner-Institut (2025): Bundeslebensmittelschlüssel (BLS), Version 4.0 — Deutsche Nährstoffdatenbank. Karlsruhe. DOI: 10.25826/Data20251217-134202-0. Değişiklik: seçilmiş kayıtlar, Türkçe ad, birim dönüşümü."},
+    {"id": "cofid", "name": "McCance and Widdowson's Composition of Foods Integrated Dataset (CoFID) 2021", "license": "Open Government Licence v3.0", "url": "https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid", "attribution": "Contains public sector information licensed under the Open Government Licence v3.0. © Crown copyright 2021 (Public Health England)."},
+    {"id": "tuber", "name": "Türkiye Beslenme Rehberi (TÜBER) 2022, T.C. Sağlık Bakanlığı HSGM", "license": "Tüm hakları saklı; kaynak gösterilerek alıntı", "url": "https://hsgm.saglik.gov.tr/", "attribution": "Yalnız birkaç standart porsiyon gramı, kaynak gösterilerek alındı (s.253-256)."}
+  ],
+  "yemekPorsiyonlari": [
+    {
+      "aciklama": "Kuru baklagil yemekleri",
+      "kayitlar": ["tarif-kuru-fasulye", "tarif-etli-kuru-fasulye", "tarif-nohut-yemegi", "tarif-yesil-mercimek-yemegi", "bls-X4A8110"],
+      "porsiyonlar": [
+        {"ad": "1 standart porsiyon (2 küçük kepçe)", "g": 130, "kaynak": "tuber-2022-s254"},
+        {"ad": "1 tabak", "g": 250, "kaynak": "varsayim"}
+      ]
+    },
+    {
+      "aciklama": "Pilavlar",
+      "kayitlar": ["tarif-pirinc-pilavi", "tarif-sehriyeli-pilav", "tarif-bulgur-pilavi", "bls-X890662", "bls-X987612", "usda-2708407", "usda-2708439", "usda-2709030", "cofid-15-843"],
+      "porsiyonlar": [
+        {"ad": "1 standart porsiyon (1 silme orta kepçe)", "g": 100, "kaynak": "tuber-2022-s254 (90-110 g)"},
+        {"ad": "1 tabak", "g": 200, "kaynak": "varsayim"},
+        {"ad": "yarım porsiyon (yarım kepçe)", "g": 50, "kaynak": "tuber-2022-s254 türetilmiş"}
+      ]
+    },
+    {
+      "aciklama": "Makarna",
+      "kayitlar": ["tarif-salcali-makarna"],
+      "porsiyonlar": [
+        {"ad": "1 standart porsiyon (1 silme orta kepçe)", "g": 75, "kaynak": "tuber-2022-s254"},
+        {"ad": "1 tabak", "g": 200, "kaynak": "varsayim"}
+      ]
+    },
+    {
+      "aciklama": "Sebze yemekleri (zeytinyağlı ve etli)",
+      "kayitlar": ["tarif-zeytinyagli-taze-fasulye", "tarif-zeytinyagli-barbunya", "tarif-ispanak-yemegi", "tarif-zeytinyagli-pirasa", "tarif-turlu", "tarif-kabak-yemegi", "tarif-etli-bamya", "tarif-patates-yemegi", "tarif-imam-bayildi", "tarif-karniyarik", "tarif-musakka", "bls-X573412", "cofid-15-824", "usda-2709856"],
+      "porsiyonlar": [
+        {"ad": "1 standart porsiyon (2 silme orta kepçe)", "g": 150, "kaynak": "tuber-2022-s254"},
+        {"ad": "1 tabak", "g": 250, "kaynak": "varsayim"}
+      ]
+    },
+    {
+      "aciklama": "Çorbalar (yoğunluk ~1 g/mL varsayıldı)",
+      "kayitlar": ["tarif-mercimek-corbasi", "tarif-ezogelin-corbasi", "tarif-yayla-corbasi", "tarif-domates-corbasi", "bls-X4A8070", "bls-X462513", "usda-2707462", "cofid-17-808"],
+      "porsiyonlar": [
+        {"ad": "1 standart porsiyon (¾ kupa, 180 mL)", "g": 180, "kaynak": "tuber-2022-s253"},
+        {"ad": "1 küçük kase (240 mL)", "g": 240, "kaynak": "tuber-2022-s253"},
+        {"ad": "1 büyük kase (480 mL)", "g": 480, "kaynak": "tuber-2022-s253"},
+        {"ad": "1 kepçe (orta, 2 no'lu)", "g": 120, "kaynak": "tuber-2022-s254 (120-125 mL)"}
+      ]
+    },
+    {
+      "aciklama": "Köfte",
+      "kayitlar": ["tarif-izgara-kofte", "cofid-19-642"],
+      "porsiyonlar": [
+        {"ad": "1 standart porsiyon (4 adet, pişmiş)", "g": 80, "kaynak": "tuber-2022-s255"},
+        {"ad": "1 adet", "g": 20, "kaynak": "tuber-2022-s255 türetilmiş"}
+      ]
+    },
+    {
+      "aciklama": "Ekmek",
+      "kayitlar": ["usda-ndb:18069", "usda-ndb:18075", "bls-B782100"],
+      "porsiyonlar": [
+        {"ad": "1 standart porsiyon (2 ince dilim)", "g": 50, "kaynak": "tuber-2022-s256"},
+        {"ad": "1 ince dilim", "g": 25, "kaynak": "tuber-2022-s256 türetilmiş"}
+      ]
+    },
+    {
+      "aciklama": "Ayran",
+      "kayitlar": ["bls-M2S8300", "tarif-ayran"],
+      "porsiyonlar": [
+        {"ad": "1 büyük bardak (350 mL)", "g": 350, "kaynak": "tuber-2022-s286"},
+        {"ad": "1 su bardağı (200 mL)", "g": 200, "kaynak": "varsayim (olcuMl.suBardagi)"},
+        {"ad": "1 kutu/şişe (ör. 300 mL)", "g": 300, "kaynak": "varsayim"}
+      ]
+    },
+    {
+      "aciklama": "Yoğurt",
+      "kayitlar": ["usda-ndb:1116"],
+      "porsiyonlar": [
+        {"ad": "1 küçük kase (200 mL)", "g": 200, "kaynak": "tuber-2022-s286 (yoğunluk ~1 varsayıldı)"}
+      ]
+    },
+    {
+      "aciklama": "Beyaz peynir",
+      "kayitlar": ["bls-M052000", "bls-M012200", "usda-ndb:1019"],
+      "porsiyonlar": [
+        {"ad": "1 standart porsiyon (2 kibrit kutusu)", "g": 60, "kaynak": "tuber-2022-s286"},
+        {"ad": "1 kibrit kutusu", "g": 30, "kaynak": "tuber-2022-s286 türetilmiş"}
+      ]
+    },
+    {
+      "aciklama": "Baklava",
+      "kayitlar": ["tarif-baklava", "bls-D702000", "cofid-11-842", "usda-2708044"],
+      "porsiyonlar": [
+        {"ad": "1 dilim (orta)", "g": 33, "kaynak": "tuber-2022-s296 türetilmiş (3 adet = 75-120 g, ortası ~100 g)"},
+        {"ad": "3 dilim", "g": 100, "kaynak": "tuber-2022-s296 (75-120 g)"}
+      ]
+    },
+    {
+      "aciklama": "Dolma/sarma (adet ağırlığı varsayım)",
+      "kayitlar": ["tarif-zeytinyagli-yaprak-sarma", "tarif-etli-yaprak-sarma", "usda-2709064", "usda-2706621", "cofid-15-823"],
+      "porsiyonlar": [
+        {"ad": "1 adet", "g": 25, "kaynak": "varsayim"},
+        {"ad": "1 porsiyon (6 adet)", "g": 150, "kaynak": "varsayim"}
+      ]
+    },
+    {
+      "aciklama": "Biber/patlıcan dolması (adet ağırlığı varsayım)",
+      "kayitlar": ["tarif-etli-biber-dolmasi", "usda-2709073", "usda-2709074", "cofid-19-632", "bls-X553712", "bls-X551463"],
+      "porsiyonlar": [
+        {"ad": "1 adet", "g": 110, "kaynak": "varsayim"},
+        {"ad": "1 porsiyon (3 adet)", "g": 330, "kaynak": "varsayim"}
+      ]
+    },
+    {
+      "aciklama": "Lahmacun ve pide (adet ağırlığı varsayım)",
+      "kayitlar": ["tarif-lahmacun", "bls-Y9A1070"],
+      "porsiyonlar": [
+        {"ad": "1 adet", "g": 120, "kaynak": "varsayim"}
+      ]
+    },
+    {
+      "aciklama": "Kıymalı pide",
+      "kayitlar": ["tarif-kiymali-pide"],
+      "porsiyonlar": [
+        {"ad": "1 adet (bütün)", "g": 300, "kaynak": "varsayim"},
+        {"ad": "1 dilim", "g": 50, "kaynak": "varsayim"}
+      ]
+    },
+    {
+      "aciklama": "Döner ekmek arası/dürüm (adet ağırlığı varsayım)",
+      "kayitlar": ["bls-Y921062", "bls-Y921162", "bls-Y9A1090", "cofid-19-526", "usda-2706962"],
+      "porsiyonlar": [
+        {"ad": "1 adet", "g": 350, "kaynak": "varsayim"}
+      ]
+    },
+    {
+      "aciklama": "Döner/şiş eti (yalnız et)",
+      "kayitlar": ["cofid-19-539", "bls-V422072", "cofid-19-150"],
+      "porsiyonlar": [
+        {"ad": "1 porsiyon (yalnız et)", "g": 150, "kaynak": "varsayim"},
+        {"ad": "yarım porsiyon", "g": 75, "kaynak": "varsayim"}
+      ]
+    },
+    {
+      "aciklama": "Simit",
+      "kayitlar": ["tarif-simit"],
+      "porsiyonlar": [
+        {"ad": "1 adet", "g": 100, "kaynak": "varsayim (TÜBER s.290: 1½ simit = 50 g ifadesi küçük simit içindir, kullanılmadı)"}
+      ]
+    },
+    {
+      "aciklama": "Poğaça",
+      "kayitlar": ["tarif-pogaca"],
+      "porsiyonlar": [
+        {"ad": "1 adet", "g": 70, "kaynak": "varsayim"}
+      ]
+    },
+    {
+      "aciklama": "Börekler",
+      "kayitlar": ["tarif-su-boregi", "tarif-peynirli-kol-boregi", "tarif-sigara-boregi", "bls-X921063", "usda-2708729"],
+      "porsiyonlar": [
+        {"ad": "1 dilim/porsiyon", "g": 120, "kaynak": "varsayim"}
+      ]
+    },
+    {
+      "aciklama": "Sütlü tatlılar",
+      "kayitlar": ["tarif-sutlac", "tarif-muhallebi", "bls-X810033", "usda-2705685"],
+      "porsiyonlar": [
+        {"ad": "1 kase", "g": 180, "kaynak": "varsayim"}
+      ]
+    },
+    {
+      "aciklama": "Menemen",
+      "kayitlar": ["tarif-menemen"],
+      "porsiyonlar": [
+        {"ad": "1 porsiyon (1 tava/2 kişilik tarifin yarısı)", "g": 275, "kaynak": "tarif toplamının yarısı"}
+      ]
+    },
+    {
+      "aciklama": "Salatalar ve mezeler",
+      "kayitlar": ["tarif-coban-salata", "tarif-piyaz", "tarif-kisir", "tarif-cacik", "tarif-haydari"],
+      "porsiyonlar": [
+        {"ad": "1 kase/porsiyon", "g": 150, "kaynak": "varsayim"}
+      ]
+    },
+    {
+      "aciklama": "Mantı",
+      "kayitlar": ["tarif-manti"],
+      "porsiyonlar": [
+        {"ad": "1 tabak (soslu)", "g": 300, "kaynak": "varsayim"}
+      ]
+    },
+    {
+      "aciklama": "Çay: Türkiye'de bir çay ince belli çay bardağında içilir; birimsiz '1 çay' su bardağına (200 mL) değil çay bardağına (olcuMl.cayBardagi) gitsin diye 'porsiyon' adıyla en başa konur.",
+      "kayitlar": ["usda-173227"],
+      "porsiyonlar": [
+        {"ad": "1 porsiyon (1 ince belli çay bardağı, 100 mL)", "g": 100, "kaynak": "varsayim (çay bardağı 100 mL; TÜBER s.71'de geçerken)"}
+      ]
+    },
+    {
+      "aciklama": "Yağ, bal, salça: birimsiz '1 tereyağı' / '1 bal' su bardağına (~185-290 g) gitmesin. Gram kaydın kendi '1 yemek kaşığı' ölçüsünden (olcu) alınır; 'porsiyon = 1 yemek kaşığı' eşlemesi varsayımdır.",
+      "kayitlar": ["usda-173430", "usda-171413", "usda-171017", "usda-171427", "usda-171029", "usda-172346", "usda-169640", "usda-2685580"],
+      "porsiyonlar": [
+        {"ad": "1 porsiyon (1 yemek kaşığı)", "olcu": "1 yemek kaşığı", "kaynak": "varsayim (porsiyon = kaydın 1 yemek kaşığı ölçüsü)"}
+      ]
+    },
+    {
+      "aciklama": "Sarımsak: birimsiz '1 sarımsak' su bardağına (115 g) değil bir dişe gitsin; gram kaydın '1 diş' ölçüsünden.",
+      "kayitlar": ["usda-1104647"],
+      "porsiyonlar": [
+        {"ad": "1 porsiyon (1 diş)", "olcu": "1 diş", "kaynak": "varsayim (porsiyon = kaydın 1 diş ölçüsü)"}
+      ]
+    },
+    {
+      "aciklama": "Tuz: birimsiz '1 tuz' su bardağına (247 g) değil bir çay kaşığına gitsin; gram kaydın '1 çay kaşığı' ölçüsünden.",
+      "kayitlar": ["usda-173468"],
+      "porsiyonlar": [
+        {"ad": "1 porsiyon (1 çay kaşığı)", "olcu": "1 çay kaşığı", "kaynak": "varsayim (porsiyon = kaydın 1 çay kaşığı ölçüsü)"}
+      ]
+    }
+  ]
+}

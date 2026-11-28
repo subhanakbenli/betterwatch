@@ -1,0 +1,57 @@
+{
+  "expo": {
+    "name": "Kalori Takip",
+    "slug": "kalori-takip",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "kaloritakip",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "platforms": [
+      "android"
+    ],
+    "android": {
+      "package": "com.suakbenli.kalori",
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "android.permission.health.READ_STEPS",
+        "android.permission.health.READ_DISTANCE",
+        "android.permission.health.READ_ACTIVE_CALORIES_BURNED",
+        "android.permission.health.READ_HEART_RATE",
+        "android.permission.health.READ_SLEEP",
+        "android.permission.health.READ_EXERCISE",
+        "android.permission.health.READ_OXYGEN_SATURATION",
+        "android.permission.health.READ_HEART_RATE_VARIABILITY",
+        "android.permission.health.READ_SKIN_TEMPERATURE",
+        "android.permission.health.READ_VO2_MAX",
+        "android.permission.health.READ_HEALTH_DATA_HISTORY"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "react-native-health-connect",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "manifestQueries": {
+              "package": [
+                "nodomain.freeyourgadget.gadgetbridge",
+                "nodomain.freeyourgadget.gadgetbridge.nightly",
+                "nodomain.freeyourgadget.gadgetbridge.nightly_nopebble",
+                "com.google.android.apps.healthdata"
+              ]
+            },
+            "minSdkVersion": 26,
+            "compileSdkVersion": 36,
+            "targetSdkVersion": 36
+          }
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}
