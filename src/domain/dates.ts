@@ -80,6 +80,11 @@ export function formatClock(ms: number): string {
   return `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
 }
 
+/** "28 Kasım 2026 Cumartesi 07:05" (yerel saat). */
+export function formatDateTime(ms: number): string {
+  return `${formatDayLong(toLocalDay(new Date(ms)))} ${formatClock(ms)}`;
+}
+
 function localMidnightMs(day: LocalDay): number {
   const noon = parseLocalDay(day);
   return new Date(noon.getFullYear(), noon.getMonth(), noon.getDate(), 0, 0, 0, 0).getTime();

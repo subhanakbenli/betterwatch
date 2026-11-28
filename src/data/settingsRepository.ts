@@ -22,6 +22,10 @@ export async function setSetting(db: SqlDatabase, key: string, value: string): P
   );
 }
 
+export async function deleteSetting(db: SqlDatabase, key: string): Promise<void> {
+  await db.run('DELETE FROM settings WHERE key = ?', [key]);
+}
+
 export async function loadProfile(db: SqlDatabase): Promise<BodyProfile | null> {
   const value = parseJson(await getSetting(db, PROFILE_KEY));
   return isBodyProfile(value) ? value : null;

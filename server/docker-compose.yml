@@ -1,0 +1,51 @@
+# BetterWatch yedek sunucusu: https://www.subhanakbenli.com/betterwatch-api/ (README.md)
+# Cloudflare Tunnel -> Traefik -> bu container. Host portu yok.
+# Bağımlılıksız Node (npm install yok); kod salt okunur, kök dosya sistemi salt okunur,
+# root değil, yetkisiz. Yazılabilir tek yer ./veri (yedekler). tmpfs gerekmez: geçici
+# yükleme dosyaları bilerek /veri/tmp'de (aynı dosya sistemi -> atomik rename).
+name: betterwatch-api
+services:
+  api:
+    image: node:24-alpine
+    command: ["node", "--max-old-space-size=64", "/app/server.mjs"]
+    user: "1000:1000"
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      NODE_ENV: production
+      PORT: "8790"
+      BASE_PATH: /betterwatch-api
+      DATA_DIR: /veri
+      TOKEN_FILE: /run/secrets/token
+      MAX_BYTES: "67108864"
+    volumes:
+      - ./uyg:/app:ro
+      - ./veri:/veri
+      - /root/workspace/secrets/betterwatch-api.txt:/run/secrets/token:ro
+    # Ölçüm (Node 24, yerelde): boşta ~63 MB RSS, 62 MB yükleme/indirme sırasında en çok ~100 MB.
+    mem_limit: 128m
+    # Tek Node süreci; süreç/iş parçacığı patlamasına karşı tavan
+    pids_limit: 64
+    # Canlı siteler önce gelsin (varsayılan 1024)
+    cpu_shares: 256
+    # Sürmekte olan yükleme için zarif kapanış süresi (uygulama 20 sn bekler)
+    stop_grace_period: 25s
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8790/betterwatch-api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks: [proxy]
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=proxy
+      - traefik.http.routers.betterwatch-api.rule=Host(`www.subhanakbenli.com`) && PathPrefix(`/betterwatch-api`)
+      - traefik.http.routers.betterwatch-api.priority=2000
+      - traefik.http.routers.betterwatch-api.entrypoints=web
+      - traefik.http.services.betterwatch-api.loadbalancer.server.port=8790
+networks:
+  proxy:
+    external: true

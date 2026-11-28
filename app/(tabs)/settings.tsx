@@ -8,6 +8,7 @@ import { DEFAULT_TARGET_SETTING, type BodyProfile, type TargetSetting } from '..
 import { Button } from '../../src/ui/components/Button';
 import { Screen } from '../../src/ui/components/Screen';
 import { reportError } from '../../src/ui/reportError';
+import { BackupSection } from '../../src/ui/settings/BackupSection';
 import { ProfileSection } from '../../src/ui/settings/ProfileSection';
 import { TargetSection } from '../../src/ui/settings/TargetSection';
 import { WeightSection } from '../../src/ui/settings/WeightSection';
@@ -25,11 +26,10 @@ export default function SettingsScreen() {
   const reloadProfile = useCallback(() => loadProfile(db).then(setProfile), [db]);
   const reloadWeights = useCallback(() => listRecentWeights(db, RECENT_WEIGHT_LIMIT).then(setWeights), [db]);
   const reloadTarget = useCallback(() => loadTargetSetting(db).then(setTarget), [db]);
-  useFocusEffect(
-    useCallback(() => {
-      Promise.all([reloadProfile(), reloadWeights(), reloadTarget()]).catch(reportError);
-    }, [reloadProfile, reloadWeights, reloadTarget]),
-  );
+  const reloadAll = useCallback(() => {
+    Promise.all([reloadProfile(), reloadWeights(), reloadTarget()]).catch(reportError);
+  }, [reloadProfile, reloadWeights, reloadTarget]);
+  useFocusEffect(reloadAll);
 
   // Kayıttan sonra yalnız o bölüm yeniden okunur: diğer bölümlerin formu yeni nesne alıp kaydedilmemiş
   // değişikliklerini kaybetmesin.
@@ -47,6 +47,7 @@ export default function SettingsScreen() {
         onSave={(value) => persist(saveTargetSetting(db, value), reloadTarget)}
       />
       <Button title="Kendi yemeklerim ve tariflerim" variant="secondary" onPress={() => router.push('/my-foods')} />
+      <BackupSection onRestored={reloadAll} />
     </Screen>
   );
 }

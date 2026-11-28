@@ -12,27 +12,38 @@ import { spacing } from '../theme';
 
 interface Props {
   face: Watchface;
+  /** Kayıt var, dosya bu telefonda yok (ör. yedekten geri yüklendi): yalnız silinebilir. */
+  fileMissing: boolean;
   onSend: () => void;
   onDelete: () => void;
   onAnswer: (appeared: boolean) => void;
 }
 
-export function WatchfaceCard({ face, onSend, onDelete, onAnswer }: Props) {
+export function WatchfaceCard({ face, fileMissing, onSend, onDelete, onAnswer }: Props) {
   return (
     <Card>
       <View style={styles.titleLine}>
         <AppText variant="title">{face.title ?? face.originalName}</AppText>
         {face.appeared === true ? <Badge label="saatte çalıştı" color="success" /> : null}
         {face.appeared === false ? <Badge label="saatte görünmedi" color="danger" /> : null}
+        {fileMissing ? <Badge label="dosya yok" color="warning" /> : null}
       </View>
       <AppText variant="small">
         {face.title ? `${face.originalName} · ` : ''}
         {formatFileSize(face.sizeBytes)} · eklendi {formatTimestamp(face.addedAt)}
       </AppText>
-      <Checks face={face} />
-      <LastAttempt face={face} onAnswer={onAnswer} />
+      {fileMissing ? (
+        <AppText variant="small" color="warning">
+          Kadran dosyası bu telefonda yok (kayıt yedekten gelmiş olabilir). Kaydı sil, dosyayı yeniden ekle.
+        </AppText>
+      ) : (
+        <>
+          <Checks face={face} />
+          <LastAttempt face={face} onAnswer={onAnswer} />
+        </>
+      )}
       <View style={styles.actions}>
-        <Button title="Saate yükle" compact onPress={onSend} />
+        {fileMissing ? null : <Button title="Saate yükle" compact onPress={onSend} />}
         <Button title="Sil" compact variant="danger" onPress={onDelete} />
       </View>
     </Card>

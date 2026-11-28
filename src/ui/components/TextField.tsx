@@ -11,10 +11,25 @@ interface Props {
   keyboardType?: KeyboardTypeOptions;
   multiline?: boolean;
   autoFocus?: boolean;
+  /** Parola/token gibi gizli değer: yazılanı gösterme, otomatik düzeltme ve büyük harf kapalı. */
+  secret?: boolean;
+  /** Adres gibi düz metin: otomatik düzeltme ve büyük harf kapalı. */
+  plain?: boolean;
 }
 
-export function TextField({ label, value, onChangeText, placeholder, keyboardType, multiline = false, autoFocus }: Props) {
+export function TextField({
+  label,
+  value,
+  onChangeText,
+  placeholder,
+  keyboardType,
+  multiline = false,
+  autoFocus,
+  secret = false,
+  plain = false,
+}: Props) {
   const theme = useTheme();
+  const literal = secret || plain;
   return (
     <View style={styles.wrapper}>
       {label ? <AppText variant="small">{label}</AppText> : null}
@@ -26,6 +41,9 @@ export function TextField({ label, value, onChangeText, placeholder, keyboardTyp
         keyboardType={keyboardType}
         multiline={multiline}
         autoFocus={autoFocus}
+        secureTextEntry={secret}
+        autoCapitalize={literal ? 'none' : undefined}
+        autoCorrect={literal ? false : undefined}
         style={[
           styles.input,
           multiline && styles.multiline,

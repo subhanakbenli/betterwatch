@@ -15,6 +15,7 @@ import { Screen } from '../../src/ui/components/Screen';
 import { reportError } from '../../src/ui/reportError';
 import { useDatabase } from '../../src/ui/useDatabase';
 import { FirmwareCard } from '../../src/ui/watchface/FirmwareCard';
+import { libraryFileExists } from '../../src/integrations/watchface/watchfaceFiles';
 import { WatchfaceCard } from '../../src/ui/watchface/WatchfaceCard';
 import {
   addWatchfaceFromPicker,
@@ -64,6 +65,7 @@ export default function WatchfaceScreen() {
         <WatchfaceCard
           key={face.id}
           face={face}
+          fileMissing={!libraryFileExists(face.fileName)}
           onSend={() => run(sendWatchface(db, face, firmwareText))}
           onDelete={() => run(removeWatchface(db, face))}
           onAnswer={(appeared) => run(recordWatchfaceAppeared(db, face.id, appeared))}

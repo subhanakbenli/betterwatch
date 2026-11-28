@@ -54,6 +54,11 @@ export function libraryFile(fileName: string): File {
   return new File(Paths.document, LIBRARY_DIRECTORY, fileName);
 }
 
+/** Yedekten geri yüklemeden sonra kaydı olup dosyası bu telefonda olmayan kadranlar için. */
+export function libraryFileExists(fileName: string): boolean {
+  return libraryFile(fileName).exists;
+}
+
 export function deleteFromLibrary(fileName: string): void {
   deleteQuietly(libraryFile(fileName));
 }

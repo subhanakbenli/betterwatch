@@ -3,6 +3,7 @@ import { SQLiteProvider } from 'expo-sqlite';
 import { StatusBar } from 'expo-status-bar';
 
 import { DATABASE_NAME, initExpoDatabase } from '../src/data/expoSqlDatabase';
+import { AutoBackup } from '../src/ui/backup/AutoBackup';
 import { useTheme } from '../src/ui/theme';
 
 export default function RootLayout() {
@@ -10,6 +11,7 @@ export default function RootLayout() {
   return (
     <SQLiteProvider databaseName={DATABASE_NAME} onInit={initExpoDatabase}>
       <StatusBar style="auto" />
+      <AutoBackup />
       <Stack
         screenOptions={{
           headerStyle: { backgroundColor: theme.surface },

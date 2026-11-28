@@ -1,5 +1,6 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
+import { deleteLegacyBackupStatus } from './backupRepository';
 import { migrate } from './migrations';
 import type { SqlDatabase, SqlValue } from './sqlDatabase';
 
@@ -17,7 +18,9 @@ export function fromExpoDatabase(db: SQLiteDatabase): SqlDatabase {
 /** `SQLiteProvider`'ın `onInit`'i: açılışta bir kez çalışır. */
 export async function initExpoDatabase(db: SQLiteDatabase): Promise<void> {
   await db.execAsync('PRAGMA journal_mode = WAL');
-  await migrate(fromExpoDatabase(db));
+  const database = fromExpoDatabase(db);
+  await migrate(database);
+  await deleteLegacyBackupStatus(database);
 }
 
 function toBindParams(params: readonly SqlValue[]): SqlValue[] {

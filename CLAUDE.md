@@ -7,7 +7,8 @@ Tek kullanıcılı kişisel Android uygulaması. Huawei Health'in yerine geçer:
 ## Sabit kararlar
 - **Platform:** yalnız Android. Expo SDK 54 / React Native 0.81 / TypeScript (strict). Sunucudaki
   araç zinciri bu sürümle kurulu (`/home/claude/Android/Sdk`, Java 17); sürüm yükseltme yok.
-- **Veri cihazda:** `expo-sqlite`. Sunucu/backend YOK, hesap YOK.
+- **Veri cihazda:** `expo-sqlite`. Hesap YOK. Sunucu yalnız yedek için: `server/` (sqlite dosyasını
+  olduğu gibi saklar/geri verir, veriyi yorumlamaz; bağımlılıksız Node, ayrıntı `server/README.md`).
 - **Saat:** Bluetooth protokolünü biz yazmayız. Saatle Gadgetbridge konuşur (AGPL-3.0; kodu
   KOPYALANMAZ, yalnız Android'in uygulamalar arası yollarıyla kullanılır: Health Connect,
   intent, dosya dışa aktarımı). Biz veriyi Health Connect'ten okuruz; Health Connect'te
@@ -28,6 +29,7 @@ src/ui/            ekran parçaları, bileşenler, tema, hook'lar
 veri/              ham ve işlenmiş kalori verisi + üretim betikleri (ham büyük dosyalar git dışı);
                    uygulama `veri/islenmis/foods.json`'u pakete gömer
 docs/arastirma/    araştırma raporları (kaynak + lisans + doğrulama durumu)
+server/            yedek sunucusu (bağımlılıksız Node .mjs; kendi package.json'ı, testi `node --test`)
 ```
 Bağımlılık yönü: app/ui → data/integrations → domain. `domain` hiçbir şeye bağlı değildir.
 Veri katmanı sqlite'a yalnız `src/data/sqlDatabase.ts`'teki dar arayüzle erişir (uygulamada expo-sqlite,

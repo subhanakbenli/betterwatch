@@ -6,6 +6,9 @@ const VARIANT_KEY = 'gadgetbridge_variant';
 const EXPORT_DIR_KEY = 'gadgetbridge_export_dir_uri';
 const LAST_READ_KEY = 'health_last_read_at';
 
+/** Bu telefona ait ayarlar (SAF klasör izni telefona özgü); yedekten geri yüklemede korunur. */
+export const HEALTH_DEVICE_SETTING_KEYS: readonly string[] = [EXPORT_DIR_KEY, LAST_READ_KEY];
+
 export interface HealthSettings {
   /** Kararlı ya da nightly Gadgetbridge; Health Connect kaynak paketi buna göre seçilir. */
   variant: GadgetbridgeVariant;

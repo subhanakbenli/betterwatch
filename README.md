@@ -50,15 +50,20 @@ src/domain/              saf TypeScript (RN/Expo import'u yok)
   watchface.ts           kadran kitaplığı kaydı, "saatte göründü mü?" sorusu bekliyor mu
   health.ts              günlük sağlık tipleri, ölçüm özeti, uyku (uyanılan gün kuralı), stres, antrenman
   gadgetbridge.ts        Gadgetbridge DB satırı → domain (saniye/ms, -1, işaretli bayt, satır çifti), paket adları
+  backup.ts              yedek zamanı geldi mi, sunucu yanıtı doğrulama, hata kodu → Türkçe, sqlite başlığı denetimi
+  sha256.ts              saf SHA-256 (indirilen yedeğin özet denetimi)
 src/data/
   sqlDatabase.ts         dar sqlite arayüzü (exec/run/getAll/getFirst)
   expoSqlDatabase.ts     expo-sqlite uyarlaması
   migrations.ts          sürümlü şema (PRAGMA user_version)
   *Repository.ts         günlük, kilo, ayarlar/profil, kendi yemekleri + tarifler, kadran kitaplığı
   catalog.ts             gömülü katalog (veri/islenmis/foods.json) yükleyici/dönüştürücü
+  backupRepository.ts    yedekleme ayarları/durumu, telefona özgü ayarlar, "kullanıcı verisi var mı"
+  expoDatabaseBackup.ts  veri tabanının tutarlı kopyası (serialize) ve yedekle değiştirme (deserialize + backup)
 src/integrations/watchface/  dosya seçme + kitaplık klasörü (expo-file-system), Gadgetbridge intent'i
 src/integrations/healthConnect/  Health Connect okuma (react-native-health-connect) + saf kayıt dönüştürücüler
 src/integrations/gadgetbridge/   Gadgetbridge.db: SAF klasör + cache kopyası (exportFile), SqlDatabase sorguları (queries)
+src/integrations/backup/  yedek sunucusu HTTP istemcisi (fetch parametreyle), token (expo-secure-store)
 src/ui/                  ekran parçaları, bileşenler, tema (açık/koyu), hook'lar
 veri/                    kalori verisi ve üretim betikleri (araştırmacının alanı)
 docs/arastirma/          araştırma raporları
@@ -107,6 +112,55 @@ Saatle Gadgetbridge konuşur; biz iki yoldan okuruz (araştırma: `docs/arastirm
 - Kullanıcı kurulum rehberi ekranın içinde (Sağlık → Kurulum ve durum). Cihazda sınanacaklar:
   `docs/saglik-cihaz-testi.md`. Uçtan uca cihazda denenmedi.
 
+## Yedekleme
+Tek kullanıcı, tek cihaz için yedek/geri yükleme (birleştirme yok): yedek, telefondaki sqlite veri tabanının kendisidir.
+Sunucu: `server/` (sözleşme orada).
+- **Kurulum:** Ayarlar → Yedekleme. Sunucu adresi (varsayılan `https://www.subhanakbenli.com/betterwatch-api`, sondaki
+  `/` atılır) ve token girilir. Adres yalnız `https://` olabilir: `http://` ya da şemasız adres "Adres https:// ile
+  başlamalı" diye reddedilir ve kaydedilmez, istek atılmaz (yerel deneme için de istisna yok). Token veri tabanına
+  değil `expo-secure-store`'a yazılır (yedeğe, loglara, hata metinlerine girmez); aradaki boşluk/satır sonları ve
+  görünmez karakterler (sıfır genişlikli boşluk, BOM, bölünemez boşluk) atılır. Token kaydedilince bağlantı
+  sınanır ve sahiplenme sorusu (aşağıda) gerekiyorsa sorulur. "Bağlantıyı sına" sağlık + kimlik doğrulamalı liste
+  çağrısı yapar ve sonucu yazar (adres yanlış / token yanlış / çok deneme / sunucuya ulaşılamadı); sağlık ya da
+  liste ucundan gelen 404 (yedek sunucusunun yanlış alt yolu dahil) "adres yanlış" sayılır.
+- **Sahiplenme sorusu:** telefon bu sunucuya hiç başarılı yedek almamış ve buradan hiç geri yükleme yapmamışsa
+  ("eşleşmemiş") ve sunucuda en az bir yedek varsa, telefonda veri olsa bile yedeğe başlamadan önce sorulur:
+  "Sunucuda <tarih> tarihli yedek var" → **Geri yükle** (o yedek geri yüklenir; telefonda kullanıcı verisi varsa
+  önce o yedeklenir) / **Bu telefonla devam** (telefon eşleşir, telefonda veri varsa hemen yedeklenir) / **Sonra**.
+  Seçim yapılana kadar otomatik yedek yüklemez, Ayarlar'daki durumda "Otomatik yedek bekliyor" görünür; "Şimdi
+  yedekle" aynı soruyu sorar. Soru token kaydedilince ve "Şimdi yedekle"de sorulur; otomatik yedek pencere açmaz.
+  Eşleşme başarılı yedekte ya da geri yüklemede konur; token silinince/değişince ve adres değişince kalkar. Sunucu
+  boşsa soru yoktur. Amaç: yeniden kurulumdan sonra neredeyse boş telefonun yedekleri, saklama kuralıyla eski tam
+  yedekleri fark edilmeden eritmesin.
+- **Yedekleme durumu nerede:** son başarılı yedeğin zamanı/id'si/boyutu, son deneme zamanı, son hata ve eşleşilen
+  sunucu adresi veri tabanında DEĞİL, telefona özgü `expo-secure-store`'da tek JSON değer olarak durur (yedeğe
+  girmez). Bu yüzden veri değişmediyse art arda iki yedek aynı baytları üretir ve sunucu `unchanged` döner. Sunucu
+  adresi veri tabanında (`settings`) kalır. Eski sürümlerin veri tabanında kalmış `backup_last_*` satırları açılışta
+  silinir.
+- **Ne yedeklenir:** veri tabanının tamamı (günlük, kilo, kendi yemekleri/tarifler, profil, hedef, kadran kayıtları,
+  ayarlar). Kopya `serializeAsync` ile alınır (WAL'deki değişiklikler dahil tutarlı anlık görüntü); başlığın 18-19.
+  baytları 1 yapılır (rollback journal) ki dosya her yerde salt okunur açılabilsin.
+- **Ne yedeklenmez:** token; kadran dosyaları (`.hwt`, kitaplık klasöründe); saat/sağlık verisi (uygulamada
+  saklanmaz, Health Connect ve Gadgetbridge'de durur).
+- **Otomatik yedek:** uygulama açılınca ve öne gelince; yedekleme ayarlıysa, son başarılı yedekten bu yana 20 saat
+  geçtiyse ve telefonda kullanıcı verisi (günlük kalemi, kilo ya da kendi yemeği) varsa arka planda sessizce.
+  Başarısız olursa uyarı penceresi açılmaz, hata Ayarlar'da görünür ve en erken 1 saat sonra yeniden denenir.
+  Aynı anda tek iş koşar. Uygulama kapalıyken çalışan görev (WorkManager vb.) yok: veri yalnız uygulama açıkken
+  değişir. "Şimdi yedekle" telefon boşken de çalışır; içerik son yedekle aynıysa sunucu yeni yedek oluşturmaz
+  ("Veriler son yedekten beri değişmemiş"). Telefon sunucuyla eşleşmemişse önce sahiplenme sorusu gelir.
+- **Geri yükleme:** "Yedekten geri yükle" → sunucudaki liste (yerel saat, boyut) → seç → onay. Sırasıyla:
+  yedeğin şema sürümü uygulamanınkinden yeniyse hiçbir şey indirilmeden "uygulamayı güncelle" denir; yedek indirilir
+  ve sunucunun bildirdiği sha256, sqlite başlığı ve dosyanın kendi `user_version`'ı denetlenir; telefonda kullanıcı
+  verisi varsa önce o yedeklenir (olmazsa "yine de geri yüklensin mi?" diye sorulur); yedek bellekte açılır,
+  `quick_check` + migration'lar (eski sürümlü yedek yükseltilir) koşulur, sonra açık veri tabanına tek adımda
+  (`backupDatabaseAsync`, sqlite backup API'si) kopyalanır. Bu adıma kadarki her hata telefondaki veriyi değiştirmez.
+  Uygulama yeniden başlatılmaz: aynı bağlantı kullanılır, ekranlar odaklandıklarında veriyi yeniden okur.
+  Başarılı geri yüklemeden sonra telefon o sunucuyla eşleşmiş sayılır.
+- **Geri yüklemede ayarlar:** yedekteki ayarlar (profil, hedef, Gadgetbridge sürümü, saat yazılımı) gelir; şu
+  telefona özgü anahtarlar telefondaki değerleriyle kalır: yedek sunucusu adresi, Gadgetbridge dışa aktarım klasörü
+  (SAF izni telefona özgü) ve son sağlık okuma zamanı. Yedekleme durumu veri tabanı dışında olduğu için geri
+  yüklemeden etkilenmez; "Son yedek", geri yüklemeden hemen önce alınan güvenlik yedeğini gösterir.
+
 ## Bilinen sınırlar (v1'de bilerek böyle)
 - **Lif toplamı:** yalnız lifi bilinen kalemlerin toplamıdır; lifi bilinmeyen kalem (katalogda yüzlerce kayıt)
   toplama girmez, toplam o kadar eksik görünür.
@@ -126,6 +180,19 @@ Saatle Gadgetbridge konuşur; biz iki yoldan okuruz (araştırma: `docs/arastirm
   ayrıştırıcısında "1.000,5 g" = 1000,5 g). Besin değeri kutularında (100 g başına) nokta ondalıktır.
 - **Bozuk sayı yazımı:** metinde "1.2.3" gibi biçimsiz bir sayı ayırıcıları atılarak okunur (123); büyük sonuçta
   şüpheli miktar uyarısı çıkar.
+- **Yedek ve kadran dosyaları:** kadran dosyaları yedeklenmez. Geri yüklemeden sonra dosyası bu telefonda olmayan
+  kadran kaydı kartta "dosya yok" der; yalnız silinebilir, dosya yeniden eklenir.
+- **Yedekte saat verisi yok:** sağlık verisi uygulamada saklanmadığı için yedekte de yoktur.
+- **Yalnız profil girilmiş telefon:** profil/hedef ve kadran kayıtları "kullanıcı verisi" sayılmaz; kalem/kilo/kendi
+  yemeği olmayan telefonda geri yüklemeden önce güvenlik yedeği alınmaz (onay penceresi yine çıkar).
+- **Sahiplenme sorusu yalnız Ayarlar'da:** otomatik yedek soru penceresi açmaz, yalnız bekler ve durumu Ayarlar'a
+  yazar. Soru "Sonra" ile geçilip Ayarlar'a hiç dönülmezse o sunucuya yedek alınmaz.
+- **Yedekleme durumu kaybolabilir:** `expo-secure-store`'daki durum Android Keystore anahtarı geçersizleşirse
+  okunamaz; o zaman boş sayılır (otomatik yedek hemen dener, telefon eşleşmemiş sayılıp soru yeniden sorulur).
+- **Token:** yeniden kurulumda (ve token silinince) yeniden girilir; Android yedeğine de girmez
+  (`expo-secure-store` config plugin'i varsayılanıyla kendini Android otomatik yedeğinden çıkarır).
+- **Geri yükleme bellek kullanımı:** yedek bellekte (indirilen bayt + bellek içi veri tabanı) tutulur; birkaç MB'lık
+  veri tabanı için sorun değil, onlarca MB'ta yavaşlar. SHA-256 saf JS'tir (Node'da 5 MB ~0,1 sn; Hermes'te daha yavaş).
 - **Kadran sürümü:** dörtten çok parçalı ya da ana sürümü akıl dışı (6'dan küçük, 20'den büyük) sürüm metni
   "bilinmiyor" sayılır.
 
