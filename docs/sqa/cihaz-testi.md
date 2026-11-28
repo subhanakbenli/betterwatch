@@ -2,6 +2,26 @@
 
 Mac oturumunun cihazda/emülatörde bulduğu her şey. En yeni kayıt üstte.
 
+## 2026-11-28 — Gadgetbridge'e geçiş (Honor 200 + Watch GT 6)
+
+**Saat:** HUAWEI WATCH GT 6 (ATM-B19), yazılım **HarmonyOS 6.1.0.118**. **Gadgetbridge:** 2026.11.1 (257), F-Droid
+APK'sı; PGP imzası F-Droid anahtarıyla doğrulandı (37D2…2E89).
+
+- **Eşleşme (yol B, sıfırlamadan):** Huawei hesap kimliği (17 hane) "Kimlik doğrulama ayarları → Huawei Hesabı"na
+  girildi. Huawei Health'in BLUETOOTH_CONNECT/SCAN izinleri kaldırıldı ve durduruldu (saat Huawei Health'ten
+  silinmedi). Android'de zaten eşleşmiş saat için "Zaten bağlı" uyarısı → Tamam → companion onayı → **BAĞLANDI**.
+  6.1.0.118'de sıfırlamadan eşleşme çalışıyor (araştırmada bu sürüm için kayıt yoktu).
+- **İlk senkron:** 80 sn. Uyku 8 sa 21 dk (Huawei Health ile aynı), skor 95.
+- **Adım farkı (#7311 ile tutarlı):** Huawei Health 20:31'de **4.979**; Gadgetbridge 21:06'da **3.466** (%70).
+- **İzinler:** Gadgetbridge'e yalnız BLUETOOTH_SCAN/CONNECT, POST_NOTIFICATIONS, pil optimizasyonu muafiyeti verildi.
+  Konum yalnız eşleşmedeki tarama için geçici verildi, sonra geri alındı; saat konumsuz yeniden bağlanıyor.
+  Kişiler/SMS/arama/takvim/kamera/arka plan konumu verilmedi; bildirim iletme kapalı.
+- **Uygulamamız:** gereksiz izinler `app.json` → `blockedPermissions` ile kaldırıldı (depolama, SYSTEM_ALERT_WINDOW,
+  biyometri). Kalan: INTERNET, VIBRATE, Health Connect okuma. Token (secure-store) biyometri izni olmadan okunuyor,
+  yedek bağlantısı tamam.
+- **Henüz yapılmadı:** Gadgetbridge → Health Connect dışa aktarımı, otomatik veri çekme ve veri tabanı dışa aktarımı
+  (MAC-KURULUM §7 adım 4), uygulamamızın Sağlık sekmesinde gerçek veri.
+
 ## 2026-11-28 — Honor 200 (gerçek telefon), 1. tur
 
 **Telefon:** Honor 200 (ELI-NX9), Android 16 / API 36, MagicOS 10.0.0.168, dil tr-TR, saat dilimi Europe/Istanbul.
