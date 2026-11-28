@@ -7,6 +7,13 @@ Gadgetbridge'in saatle davranışı.
 F-Droid · Honor 200 (ELI-NX9), Android 16 / MagicOS 10.0.0.168 · Eşleşme: Huawei hesap kimliğiyle, sıfırlamadan.
 **Log:** "Günlük dosyalarını yaz" + "Trace logging" açık (eşleşmeden önce açıldı).
 
+**Şu anki durum (28.11, 21:38):** saat yeniden Huawei Health'e bağlandı (sıfırlamadan, "Bağlı"). Gadgetbridge kurulu, saat
+onda kayıtlı duruyor ama BLUETOOTH_CONNECT/SCAN izinleri alındı ve durduruldu. Geri geçmek için: Huawei Health'in bu iki
+iznini al + durdur, Gadgetbridge'e ver + aç (hesap kimliği Gadgetbridge'de kayıtlı).
+
+**Rapor kuralları (Codeberg):** `bug_report.yml` şablonu; yapay zekâ yardımı belirtilir (CONTRIBUTING "AI-assisted
+Contributions"); loglardan MAC, seri no, hesap kimliği ve `peerAuthId` silinir.
+
 Durum: ✅ çalışıyor · ⚠️ kısmen / farklı · ❌ çalışmıyor · ⏳ denenmedi
 
 ## Bağlantı
@@ -24,7 +31,7 @@ Durum: ✅ çalışıyor · ⚠️ kısmen / farklı · ❌ çalışmıyor · �
 |---|---|---|
 | Etkinlik verisi çekme | ✅ | İlk senkron 80 sn |
 | Uyku | ✅ | 8 sa 21 dk, Huawei Health ile aynı; skor 95 |
-| Adım | ⚠️ | 28.11: Huawei Health 20:31'de 4.979, Gadgetbridge 21:06'da 3.466 (%70). #7311 ile tutarlı. Birkaç gün saat ekranıyla karşılaştırılacak |
+| Adım | ⚠️ inceleniyor | 28.11: Huawei Health 20:31'de 4.979, 21:38'de 5.014. Gadgetbridge ekranı 21:06'da 3.466. **Ama saatin kendisi 21:08'de `GetFitnessTotalsRequest` ile 3.406 adım / 2.903 m / 370 kcal bildirdi** — Gadgetbridge ekranı saatin toplamıyla uyumlu. #7311'den farklı (orada saatin toplamı doğru, ekran yarısıydı). Olası açıklama: Huawei Health telefonun adım sayarını da ekliyor. **Saatin ekranındaki sayıyla karşılaştırılmadan #7311'e yazılmayacak.** Logda #7311'deki "A new download is started while a previous is in progress." uyarısı da var |
 | Nabız (sürekli / dinlenme) | ⏳ | |
 | SpO2 | ⏳ | Huawei Health %96 |
 | Stres | ⏳ | |
