@@ -44,9 +44,10 @@ testte `node:sqlite`).
 - **Dil:** kod (ad, tip, dosya) İngilizce; arayüz metinleri ve dokümanlar Türkçe.
 - **Doğrulanmamış şeyi yazma:** paket adı, API, intent, veri tipi uydurulmaz. Kaynağı okunmadan
   yazılan her varsayım kodda `// DOĞRULANMADI:` ile ve raporda açıkça işaretlenir.
-- **Sunucu canlı yayın barındırıyor:** test/typecheck `nice -n 15` ile ve az worker'la
-  (`jest --maxWorkers=2`). APK build ALINMAZ (kullanıcı kararı). `/root/workspace` altına ve
-  Docker'a dokunulmaz.
+- **Geliştirme sunucusunda (subhan-server; canlı yayın barındırır):** test/typecheck `nice -n 15`
+  ile ve az worker'la (`jest --maxWorkers=2`); APK build ALINMAZ; `/root/workspace` altına ve
+  Docker'a dokunulmaz. **Build ve cihaz testi kullanıcının Mac'inde yapılır:** `docs/MAC-KURULUM.md`
+  (orada bu sunucu kısıtları geçerli değildir).
 - Secret/anahtar koda, teste, commit'e girmez.
 
 ## Ekip (`.claude/agents/`)
@@ -62,4 +63,4 @@ npm run typecheck     tsc --noEmit
 npm test              jest (yalnız domain + data birim testleri; Node ortamı; --maxWorkers=2)
 npm run lint          eslint
 ```
-Hepsi `nice -n 15` ile çalıştırılır. Test dosyası yokken `npm test` "No tests found" ile 1 döner.
+Geliştirme sunucusunda hepsi `nice -n 15` ile çalıştırılır. Test dosyası yokken `npm test` "No tests found" ile 1 döner.

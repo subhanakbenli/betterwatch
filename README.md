@@ -3,6 +3,8 @@
 Tek kullanıcılı, kişisel Android uygulaması: öğün bazlı yemek günlüğü + kalori hedefi. Sağlık sekmesi
 Huawei Watch GT 6 verisini (Gadgetbridge üzerinden) gösterir. Kadran sekmesi `.hwt` dosyasını Gadgetbridge'e devreder. Kurallar ve mimari: `CLAUDE.md`.
 
+**Mac'te kurulum, build ve telefonda test:** [`docs/MAC-KURULUM.md`](docs/MAC-KURULUM.md)
+
 ## Sürümler
 Expo SDK 54 (`expo ~54.0.38`), React Native 0.81.5, React 19.1.0, TypeScript ~5.9 (strict),
 expo-router ~6.0.24, expo-sqlite ~16.0.10. Uyum `npx expo install --check` ve `npx expo-doctor` ile denetlenir.
