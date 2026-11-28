@@ -55,7 +55,8 @@ export function TextField({
 }
 
 const styles = StyleSheet.create({
-  wrapper: { gap: spacing.xs, flexGrow: 1 },
+  // flexShrink: yan yana düğmeli satırda uzun değer (adres, token) alanı büyütüp düğmeyi ekran dışına itmesin.
+  wrapper: { gap: spacing.xs, flexGrow: 1, flexShrink: 1 },
   input: { borderWidth: 1, borderRadius: radius, paddingHorizontal: spacing.md, paddingVertical: spacing.sm, fontSize: fontSize.body },
   multiline: { minHeight: 96, textAlignVertical: 'top' },
 });
